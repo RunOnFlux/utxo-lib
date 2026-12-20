@@ -118,13 +118,15 @@ module.exports = {
       1: 0x00,
       2: 0x00,
       3: 0x5ba81b19,
-      // NU7 — activated on mainnet at block 3,543,405 (5 November 2026).
-      // NU7 also made v4 transactions invalid (ZIP 2003): ZEC spends must be
-      // v5 (ZIP 225 / ZIP 244, see zcash_v5.js). The v4 entry is kept only so
-      // older v4 transactions can still be parsed.
-      // Previous ids: NU6.3 0x37a5165b (block 3,428,143), NU6.2 0x5437f330.
-      4: 0x77190ad9,
-      5: 0x77190ad9
+      // NU8 (ZIP 280): activated on mainnet at block 3,685,000 (December 2026).
+      // v5 stays valid under NU8; only the branch id changed. v4 has been
+      // invalid since NU7 (ZIP 2003): ZEC spends must be v5 (ZIP 225 /
+      // ZIP 244, see zcash_v5.js). The v4 entry is kept only so older v4
+      // transactions can still be parsed.
+      // Previous ids: NU7 0x77190ad9 (block 3,543,405), NU6.3 0x37a5165b
+      // (block 3,428,143), NU6.2 0x5437f330.
+      4: 0x42e13092,
+      5: 0x42e13092
     },
     coin: coins.ZEC,
     hashFunctions: hashFunctions
@@ -142,9 +144,9 @@ module.exports = {
       1: 0x00,
       2: 0x00,
       3: 0x5ba81b19,
-      // NU7 (testnet block 4,465,026); v4 is invalid from NU7 on, use v5
-      4: 0x77190ad9,
-      5: 0x77190ad9
+      // NU8 (testnet block 4,726,000); v4 is invalid since NU7, use v5
+      4: 0x42e13092,
+      5: 0x42e13092
     },
     coin: coins.ZEC,
     hashFunctions: hashFunctions

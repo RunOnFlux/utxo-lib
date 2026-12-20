@@ -18,6 +18,7 @@ var zcashV5 = require('../src/zcash_v5')
 // sighash_all_anyone, sighash_none_anyone, sighash_single_anyone
 var vectors = require('./fixtures/zcash/zip_0244.json').slice(2)
 
+var NU8_BRANCH_ID = 0x42e13092
 var NU7_BRANCH_ID = 0x77190ad9
 
 describe('Zcash v5 (ZIP 225 / ZIP 244)', function () {
@@ -82,13 +83,13 @@ describe('Zcash v5 (ZIP 225 / ZIP 244)', function () {
       return values.map(function (value) { return { value: value, script: scriptPubKey } })
     }
 
-    it('builds a v5 transaction with the NU7 branch id', function () {
+    it('builds a v5 transaction with the NU8 branch id', function () {
       var tx = newBuilder().buildIncomplete()
       assert.strictEqual(tx.version, 5)
       assert.strictEqual(tx.overwintered, 1)
       assert.strictEqual(tx.versionGroupId, 0x26A7270A)
-      assert.strictEqual(tx.consensusBranchId, NU7_BRANCH_ID)
-      assert.strictEqual(tx.toHex().slice(0, 24), '050000800a27a726d90a1977')
+      assert.strictEqual(tx.consensusBranchId, NU8_BRANCH_ID)
+      assert.strictEqual(tx.toHex().slice(0, 24), '050000800a27a7269230e142')
       var parsed = Transaction.fromHex(tx.toHex(), network)
       assert.strictEqual(parsed.toHex(), tx.toHex())
     })
@@ -125,6 +126,28 @@ describe('Zcash v5 (ZIP 225 / ZIP 244)', function () {
         })
       })
       assert.strictEqual(final.getId().length, 64)
+    })
+
+    it('a co-signer signs over the branch id the transaction carries', function () {
+      // An NU8 transaction must stay NU8 when the second signer parses it,
+      // whatever branch id that signer's library defaults to, and the
+      // branch id is part of the signature digest.
+      var txb = newBuilder()
+      txb.setPrevouts(prevouts())
+      var nu8 = txb.buildIncomplete()
+      var old = nu8.clone()
+      old.consensusBranchId = NU7_BRANCH_ID
+
+      var reparsed = TransactionBuilder.fromTransaction(Transaction.fromHex(nu8.toHex(), network), network)
+      assert.strictEqual(reparsed.buildIncomplete().consensusBranchId, NU8_BRANCH_ID)
+      var reparsedOld = TransactionBuilder.fromTransaction(Transaction.fromHex(old.toHex(), network), network)
+      assert.strictEqual(reparsedOld.buildIncomplete().consensusBranchId, NU7_BRANCH_ID)
+
+      nu8.setZip244Prevouts(prevouts())
+      old.setZip244Prevouts(prevouts())
+      var h8 = nu8.hashForZcashSignature(0, redeemScript, values[0], Transaction.SIGHASH_ALL)
+      var h7 = old.hashForZcashSignature(0, redeemScript, values[0], Transaction.SIGHASH_ALL)
+      assert.notStrictEqual(h8.toString('hex'), h7.toString('hex'))
     })
 
     it('a signature commits to the other inputs\' values', function () {

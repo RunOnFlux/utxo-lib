@@ -1,3 +1,12 @@
+# @runonflux/utxo-lib 1.1.1
+__fixed__ (Zcash NU8)
+- `networks.zcash` / `zcashTest`: consensus branch id `0x42E13092` (NU8,
+  ZIP 280) for v5 and v4. NU8 activated on mainnet at block 3,685,000
+  (testnet 4,726,000); every ZEC transaction built with the NU7 id
+  `0x77190ad9` has been rejected since. v5 stays valid under NU8, so nothing
+  else changes. A transaction keeps the branch id it was built with when it
+  is parsed again, so a co-signer on an older version signs it correctly.
+
 # @runonflux/utxo-lib 1.1.0
 __added__ (Zcash NU7)
 - Zcash v5 transactions (ZIP 225 encoding, ZIP 244 txid and signature digests),

@@ -1,3 +1,15 @@
+# Unreleased
+__added__ (Zcash)
+- `txb.setConsensusBranchIdForHeight(height)` for v5: uses the branch id of
+  the network upgrade active at `height`, the height of the block the
+  transaction is meant for (usually the chain tip + 1). The schedule is the
+  new `networkUpgrades` list on `networks.zcash` / `zcashTest` (NU5 to NU8,
+  heights and ids as in librustzcash). Once the next upgrade's height is
+  set, a release that lists it switches to the new id at activation with no
+  release on the day. Without a call, `setVersion(5)` uses
+  `consensusBranchId[5]` as before. It refuses a height before NU5, a network
+  without a schedule, and a change of id once an input is signed.
+
 # @runonflux/utxo-lib 1.1.1
 __fixed__ (Zcash NU8)
 - `networks.zcash` / `zcashTest`: consensus branch id `0x42E13092` (NU8,

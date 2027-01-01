@@ -558,6 +558,37 @@ TransactionBuilder.prototype.setConsensusBranchId = function (consensusBranchId)
 }
 
 /**
+ * Zcash v5: use the consensus branch id of the network upgrade active at
+ * `height`, the height of the block the transaction is meant for (usually the
+ * chain tip + 1). With the next upgrade in network.networkUpgrades, a release
+ * made before activation switches to the new id at the activation height.
+ * @param {number} height
+ */
+TransactionBuilder.prototype.setConsensusBranchIdForHeight = function (height) {
+  if (!this.tx.isZcashV5()) {
+    throw new Error('consensusBranchId can only be set for Zcash v5 transactions')
+  }
+  typeforce(types.UInt32, height)
+  var upgrades = this.network.networkUpgrades
+  if (!upgrades || !upgrades.length) {
+    throw new Error('This network has no network upgrade schedule')
+  }
+  var active = null
+  for (var i = 0; i < upgrades.length; i++) {
+    if (upgrades[i].activationHeight <= height) active = upgrades[i]
+  }
+  if (!active) {
+    throw new Error('v5 transactions are not valid before NU5 (height ' + height + ')')
+  }
+  if (active.consensusBranchId !== this.tx.consensusBranchId && this.inputs.some(function (input) {
+    return input.signatures && input.signatures.some(function (s) { return s })
+  })) {
+    throw new Error('No, this would invalidate signatures')
+  }
+  this.tx.consensusBranchId = active.consensusBranchId
+}
+
+/**
  * Zcash v5: value and scriptPubKey of the coin spent by every input, in input
  * order. Required before signing, since ZIP 244 commits to all of them.
  * @param {Array<{value: number, script: Buffer}>} prevouts

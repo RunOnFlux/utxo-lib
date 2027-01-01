@@ -128,6 +128,20 @@ module.exports = {
       4: 0x42e13092,
       5: 0x42e13092
     },
+    // Network upgrades with v5 transactions, oldest first, as in librustzcash
+    // (zcash_protocol consensus.rs). Used by
+    // TransactionBuilder.setConsensusBranchIdForHeight; add the next upgrade
+    // here once its activation height is set, and keep consensusBranchId[5]
+    // equal to the last entry.
+    networkUpgrades: [
+      { name: 'nu5', activationHeight: 1687104, consensusBranchId: 0xc2d6d0b4 },
+      { name: 'nu6', activationHeight: 2726400, consensusBranchId: 0xc8e71055 },
+      { name: 'nu6.1', activationHeight: 3146400, consensusBranchId: 0x4dec4df0 },
+      { name: 'nu6.2', activationHeight: 3364600, consensusBranchId: 0x5437f330 },
+      { name: 'nu6.3', activationHeight: 3428143, consensusBranchId: 0x37a5165b },
+      { name: 'nu7', activationHeight: 3543405, consensusBranchId: 0x77190ad9 },
+      { name: 'nu8', activationHeight: 3685000, consensusBranchId: 0x42e13092 }
+    ],
     coin: coins.ZEC,
     hashFunctions: hashFunctions
   },
@@ -148,6 +162,15 @@ module.exports = {
       4: 0x42e13092,
       5: 0x42e13092
     },
+    networkUpgrades: [
+      { name: 'nu5', activationHeight: 1842420, consensusBranchId: 0xc2d6d0b4 },
+      { name: 'nu6', activationHeight: 2976000, consensusBranchId: 0xc8e71055 },
+      { name: 'nu6.1', activationHeight: 3536500, consensusBranchId: 0x4dec4df0 },
+      { name: 'nu6.2', activationHeight: 4052000, consensusBranchId: 0x5437f330 },
+      { name: 'nu6.3', activationHeight: 4134000, consensusBranchId: 0x37a5165b },
+      { name: 'nu7', activationHeight: 4465026, consensusBranchId: 0x77190ad9 },
+      { name: 'nu8', activationHeight: 4726000, consensusBranchId: 0x42e13092 }
+    ],
     coin: coins.ZEC,
     hashFunctions: hashFunctions
   },
